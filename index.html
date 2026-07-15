@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syrischer Kulturverein e.V. — Worms</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#146C43',
+                            greenDark: '#0E4F30',
+                            greenLight: '#EFFAF3',
+                            poppy: '#D62839',
+                            marigold: '#F4A93B',
+                            sky: '#33A9D6',
+                            skyLight: '#E9F7FC',
+                            ink: '#1B2420',
+                            cream: '#FBF3E5',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Baloo 2"', 'system-ui', 'sans-serif'],
+                        sans: ['"Work Sans"', 'system-ui', 'sans-serif'],
+                        arabic: ['"Cairo"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FBF3E5; }
+        ::-webkit-scrollbar-thumb { background: #146C43; border-radius: 4px; }
+        .star-divider span { color: #D62839; }
+        [dir="rtl"] { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-ink font-sans flex flex-col min-h-screen">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-brand-cream/95 backdrop-blur-md border-b border-brand-green/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+
+                <a href="#" class="flex items-center space-x-4 group">
+                    <div class="w-16 h-16 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 rounded-2xl overflow-hidden bg-white shadow-sm border border-brand-green/10">
+                        <img src="images/logo.jpg" alt="Syrischer Kulturverein Logo" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-extrabold tracking-wide text-brand-ink uppercase leading-none font-display">Syrischer</span>
+                        <span class="text-xs font-bold tracking-[0.2em] text-brand-green uppercase mt-1 font-display">Kultur Verein e.V.</span>
+                        <span dir="rtl" lang="ar" class="text-sm font-semibold text-brand-poppy mt-1 font-arabic">الجمعية الثقافية السورية</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-semibold text-brand-ink/80 hover:text-brand-green transition-colors">Startseite</a>
+                    <a href="#ueber-uns" class="text-sm font-semibold text-brand-ink/80 hover:text-brand-green transition-colors">Über uns</a>
+                    <a href="#aktivitaeten" class="text-sm font-semibold text-brand-ink/80 hover:text-brand-green transition-colors">Schule &amp; Kindergarten</a>
+                    <a href="#galerie" class="text-sm font-semibold text-brand-ink/80 hover:text-brand-green transition-colors">Galerie</a>
+                    <a href="#mitwirken" class="text-sm font-semibold text-brand-ink/80 hover:text-brand-green transition-colors">Mitwirken</a>
+                    <a href="#anmeldung" class="bg-brand-marigold text-white px-6 py-3 rounded-2xl text-sm font-bold hover:bg-brand-marigold/90 shadow-md hover:shadow-lg transition-all">Anmeldung</a>
+                    <a href="#kontakt" class="bg-brand-green text-white px-6 py-3 rounded-2xl text-sm font-bold hover:bg-brand-greenDark shadow-md hover:shadow-lg transition-all">Kontakt</a>
+                </nav>
+
+                <div class="flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="text-brand-ink hover:text-brand-green focus:outline-none" aria-label="Menü öffnen">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-cream border-t border-brand-green/10 shadow-inner px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-brand-ink hover:bg-brand-green/10 hover:text-brand-green">Startseite</a>
+            <a href="#ueber-uns" class="block px-3 py-2 rounded-md text-base font-medium text-brand-ink hover:bg-brand-green/10 hover:text-brand-green">Über uns</a>
+            <a href="#aktivitaeten" class="block px-3 py-2 rounded-md text-base font-medium text-brand-ink hover:bg-brand-green/10 hover:text-brand-green">Schule &amp; Kindergarten</a>
+            <a href="#galerie" class="block px-3 py-2 rounded-md text-base font-medium text-brand-ink hover:bg-brand-green/10 hover:text-brand-green">Galerie</a>
+            <a href="#mitwirken" class="block px-3 py-2 rounded-md text-base font-medium text-brand-ink hover:bg-brand-green/10 hover:text-brand-green">Mitwirken</a>
+            <a href="#anmeldung" class="block px-3 py-2 rounded-md text-base font-medium text-brand-ink hover:bg-brand-green/10 hover:text-brand-green">Anmeldung</a>
+            <a href="#kontakt" class="block w-full text-center bg-brand-green text-white px-4 py-2.5 rounded-md text-base font-medium hover:bg-brand-greenDark">Kontakt</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- HERO -->
+        <section id="home" class="relative overflow-hidden py-20 lg:py-28">
+            <div class="absolute -top-24 -left-24 w-72 h-72 bg-brand-marigold/20 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute top-1/3 -right-20 w-96 h-96 bg-brand-sky/20 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute bottom-0 left-1/3 w-72 h-72 bg-brand-poppy/10 rounded-full blur-3xl -z-10"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left fade-in">
+                        <div class="star-divider inline-flex items-center space-x-2 bg-white shadow-sm text-brand-green px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                            <span>★</span><span>★</span><span>★</span>
+                            <span class="text-brand-ink normal-case tracking-normal font-semibold">Worms · Prinz-Carl-Anlage 20</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-ink tracking-tight leading-tight font-display">
+                            Willkommen beim <br class="hidden sm:inline">
+                            <span class="text-brand-green">Syrischen Kulturverein</span>
+                        </h1>
+                        <p dir="rtl" lang="ar" class="text-xl font-semibold text-brand-poppy font-arabic">أهلاً وسهلاً بكم في الجمعية الثقافية السورية</p>
+                        <p class="text-lg text-brand-ink/70 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Ein fröhlicher Treffpunkt für syrische Familien in Worms: mit unserer <strong>arabischen Wochenendschule</strong> für die 1. bis 3. Klasse und unserem <strong>Kindergarten</strong> lernen Kinder ihre Sprache, Kultur und Werte kennen — jeden Samstag und Sonntag.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#aktivitaeten" class="w-full sm:w-auto bg-brand-green text-white text-center px-8 py-4 rounded-2xl font-bold shadow-lg hover:bg-brand-greenDark hover:shadow-xl transition-all flex items-center justify-center space-x-2">
+                                <span>Schule &amp; Kindergarten</span>
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#kontakt" class="w-full sm:w-auto bg-white border-2 border-brand-marigold text-brand-ink text-center px-8 py-4 rounded-2xl font-bold hover:bg-brand-marigold/10 transition-all flex items-center justify-center space-x-2">
+                                <span>Jetzt anmelden</span>
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex justify-center fade-in" style="animation-delay: 200ms;">
+                        <div class="relative w-full max-w-md aspect-square bg-white rounded-[2.5rem] shadow-xl p-10 flex flex-col items-center justify-center border border-brand-green/10">
+                            <div class="absolute -top-4 -right-4 w-16 h-16 bg-brand-marigold rounded-2xl rotate-12 flex items-center justify-center shadow-lg">
+                                <i data-lucide="star" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <img src="images/logo.jpg" alt="Syrischer Kulturverein Logo" class="w-56 h-56 object-contain drop-shadow-md">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ÜBER UNS -->
+        <section id="ueber-uns" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="star-divider text-sm font-bold text-brand-green tracking-wider uppercase flex items-center justify-center gap-2"><span>★</span> Wer wir sind <span>★</span></h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight font-display">Ein Zuhause für unsere Sprache und Kultur</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/3] bg-gray-100 border border-brand-green/10">
+                            <img src="images/decor3.jpg" alt="Vereinsräume mit Dekoration" class="absolute inset-0 w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 w-28 h-28 bg-brand-marigold rounded-2xl -z-10 flex items-center justify-center shadow-lg">
+                            <i data-lucide="heart" class="w-10 h-10 text-white"></i>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <h3 class="text-2xl font-bold text-brand-ink font-display">Gegründet für Kinder, Familien und Nachbarn in Worms</h3>
+                        <p class="text-brand-ink/70 leading-relaxed">
+                            Der <strong>Syrische Kulturverein e.V.</strong> (الجمعية الثقافية السورية) ist ein Treffpunkt in Worms, an dem syrische Familien ihre Sprache, ihren Glauben und ihre Traditionen an die nächste Generation weitergeben — in einem herzlichen, sicheren und fröhlichen Umfeld.
+                        </p>
+                        <p class="text-brand-ink/70 leading-relaxed">
+                            Im Zentrum unserer Arbeit stehen unsere <strong>arabische Wochenendschule</strong> und unser <strong>Kindergarten</strong>, begleitet von kulturellen Festen und Aktivitäten, die Kinder und Eltern gleichermaßen zusammenbringen.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="flex items-start space-x-3">
+                                <div class="flex-shrink-0 bg-brand-green/10 text-brand-green p-2 rounded-xl">
+                                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-brand-ink">Arabischunterricht</h4>
+                                    <p class="text-xs text-brand-ink/60">Lesen, Schreiben, Koran &amp; islamische Werte.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="flex-shrink-0 bg-brand-sky/10 text-brand-sky p-2 rounded-xl">
+                                    <i data-lucide="baby" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-brand-ink">Kindergarten</h4>
+                                    <p class="text-xs text-brand-ink/60">Spielerisches Lernen ab 3 Jahren.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="flex-shrink-0 bg-brand-marigold/10 text-brand-marigold p-2 rounded-xl">
+                                    <i data-lucide="party-popper" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-brand-ink">Feste &amp; Aktivitäten</h4>
+                                    <p class="text-xs text-brand-ink/60">Gemeinsame Feiern das ganze Jahr über.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="flex-shrink-0 bg-brand-poppy/10 text-brand-poppy p-2 rounded-xl">
+                                    <i data-lucide="handshake" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-brand-ink">Elternbegleitung</h4>
+                                    <p class="text-xs text-brand-ink/60">Unterstützung im Alltag und bei Behörden.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SCHULE & KINDERGARTEN -->
+        <section id="aktivitaeten" class="py-20 bg-brand-greenLight">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="star-divider text-sm font-bold text-brand-green tracking-wider uppercase flex items-center justify-center gap-2"><span>★</span> Unsere Angebote <span>★</span></h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight font-display">Arabische Wochenendschule &amp; Kindergarten</p>
+                    <p class="text-brand-ink/70">Jeden Samstag und Sonntag in unseren Räumen in der Prinz-Carl-Anlage 20, Worms.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+                    <div class="bg-white rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-brand-green/10 flex flex-col">
+                        <div class="bg-brand-green text-white px-6 py-5 flex items-center space-x-3">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                            <span class="font-bold font-display text-lg">Arabische Wochenendschule</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="text-brand-green font-bold text-sm flex items-center space-x-2">
+                                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                                    <span>Samstag &amp; Sonntag</span>
+                                </div>
+                                <p class="text-brand-ink/70 text-sm">
+                                    Für Kinder von der <strong>1. bis zur 3. Klasse</strong>. Wir unterrichten Arabisch (Lesen &amp; Schreiben), den Heiligen Koran, Tajwid, islamische Erziehung, die Prophetenbiografie sowie islamische Werte und Ethik.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <span class="text-xs text-brand-ink/50 flex items-center space-x-1">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    <span>Prinz-Carl-Anlage 20, Worms</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-brand-sky/10 flex flex-col">
+                        <div class="bg-brand-sky text-white px-6 py-5 flex items-center space-x-3">
+                            <i data-lucide="baby" class="w-6 h-6"></i>
+                            <span class="font-bold font-display text-lg">Kindergarten</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="text-brand-sky font-bold text-sm flex items-center space-x-2">
+                                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                                    <span>Samstag &amp; Sonntag</span>
+                                </div>
+                                <p class="text-brand-ink/70 text-sm">
+                                    Für unsere Jüngsten <strong>ab 3 Jahren</strong>: spielerisches Kennenlernen der arabischen Sprache, Lieder, Geschichten und gemeinsame Aktivitäten in einer liebevollen Umgebung.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <span class="text-xs text-brand-ink/50 flex items-center space-x-1">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    <span>Prinz-Carl-Anlage 20, Worms</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-10 max-w-4xl mx-auto bg-brand-marigold/10 border border-brand-marigold/30 rounded-2xl p-6 text-center">
+                    <p class="text-brand-ink font-semibold">Interesse an einer Anmeldung?</p>
+                    <p class="text-brand-ink/70 text-sm mt-1">Rufen Sie uns an oder schreiben Sie uns — wir melden uns gerne bei Ihnen zurück.</p>
+                    <a href="#anmeldung" class="inline-flex items-center gap-2 mt-4 bg-brand-marigold text-white px-6 py-3 rounded-2xl font-bold shadow hover:shadow-lg transition-all">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i> Jetzt anmelden
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ANMELDUNG -->
+        <section id="anmeldung" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="star-divider text-sm font-bold text-brand-green tracking-wider uppercase flex items-center justify-center gap-2"><span>★</span> Anmeldung <span>★</span></h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight font-display">Kind anmelden für Schule oder Kindergarten</p>
+                    <p class="text-brand-ink/70">Füllen Sie das Formular aus — wir melden uns per Telefon oder E-Mail bei Ihnen zurück.</p>
+                </div>
+
+                <div class="max-w-3xl mx-auto bg-brand-greenLight rounded-3xl border border-brand-green/10 p-6 sm:p-10 shadow-md">
+                    <form id="anmeldung-form" onsubmit="return false;" class="space-y-6">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-1.5">
+                                <label for="kind-name" class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">Name des Kindes *</label>
+                                <input type="text" id="kind-name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all text-brand-ink bg-white">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="kind-geburtsdatum" class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">Geburtsdatum *</label>
+                                <input type="date" id="kind-geburtsdatum" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all text-brand-ink bg-white">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">Anmeldung für *</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="flex items-center gap-3 bg-white border border-gray-200 rounded-xl px-4 py-3 cursor-pointer hover:border-brand-green transition-all">
+                                    <input type="radio" name="programm" value="Arabische Wochenendschule" required class="accent-brand-green">
+                                    <span class="text-sm font-medium text-brand-ink">Arabische Wochenendschule (1.–3. Klasse)</span>
+                                </label>
+                                <label class="flex items-center gap-3 bg-white border border-gray-200 rounded-xl px-4 py-3 cursor-pointer hover:border-brand-sky transition-all">
+                                    <input type="radio" name="programm" value="Kindergarten" required class="accent-brand-sky">
+                                    <span class="text-sm font-medium text-brand-ink">Kindergarten (ab 3 Jahren)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-1.5">
+                                <label for="eltern-name" class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">Name der Eltern *</label>
+                                <input type="text" id="eltern-name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all text-brand-ink bg-white">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="eltern-telefon" class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">Telefonnummer *</label>
+                                <input type="tel" id="eltern-telefon" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all text-brand-ink bg-white">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="eltern-email" class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">E-Mail-Adresse</label>
+                            <input type="email" id="eltern-email" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all text-brand-ink bg-white">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="anmeldung-nachricht" class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">Anmerkungen</label>
+                            <textarea id="anmeldung-nachricht" rows="4" placeholder="z. B. Geschwisterkinder, besondere Hinweise ..." class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all text-brand-ink resize-none bg-white"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" onclick="sendAnmeldung('whatsapp')" class="w-full bg-[#25D366] hover:bg-[#1fb955] text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                <span>Per WhatsApp senden</span>
+                            </button>
+                            <button type="button" onclick="sendAnmeldung('email')" class="w-full bg-brand-marigold hover:bg-brand-marigold/90 text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                                <span>Per E-Mail senden</span>
+                            </button>
+                        </div>
+                        <p class="text-center text-xs text-brand-ink/50">Ihre Angaben werden direkt in WhatsApp oder Ihrem E-Mail-Programm geöffnet — nichts wird auf dieser Seite gespeichert.</p>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- GALERIE -->
+        <section id="galerie" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="star-divider text-sm font-bold text-brand-green tracking-wider uppercase flex items-center justify-center gap-2"><span>★</span> Impressionen <span>★</span></h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight font-display">Galerie unseres Vereinslebens</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/decor1.jpg" alt="Islamisches Neujahr Dekoration" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Islamisches Neujahr</h4>
+                            <p class="text-xxs opacity-80">Saisonale Dekoration</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/decor2.jpg" alt="Themendekoration im Flur" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Kreative Wanddekoration</h4>
+                            <p class="text-xxs opacity-80">Gestaltet von unserem Team</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/decor3.jpg" alt="Dekoecke mit Palmen" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Unsere Moschee-Ecke</h4>
+                            <p class="text-xxs opacity-80">Für unsere jüngsten Mitglieder</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/girl_balloons.jpg" alt="Kind mit Luftballons" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Kinderfest</h4>
+                            <p class="text-xxs opacity-80">Freude bei unseren Feiern</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/rainbow_balloons.jpg" alt="Bunt geschmückter Raum" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Festlich geschmückt</h4>
+                            <p class="text-xxs opacity-80">Vorbereitung für unsere Events</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/yellow_balloons.jpg" alt="Klassenzimmer mit gelben Ballons" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Unterrichtsräume</h4>
+                            <p class="text-xxs opacity-80">Festlich vorbereitet</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/blue_hallway.jpg" alt="Flur mit blauen Luftballons" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Unsere Räumlichkeiten</h4>
+                            <p class="text-xxs opacity-80">Herzlich geschmückt</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/party_room.jpg" alt="Festraum mit Luftballons" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Feierlichkeiten</h4>
+                            <p class="text-xxs opacity-80">Gemeinsam feiern</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/hallway_numbers.jpg" alt="Flur mit Zahlen-Lernmaterial" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Unser Lernflur</h4>
+                            <p class="text-xxs opacity-80">Arabische Zahlen zum Üben</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/numbers_closeup.jpg" alt="Arabische Zahlen Lernmaterial" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Spielerisches Lernen</h4>
+                            <p class="text-xxs opacity-80">Zahlen &amp; Buchstaben</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl aspect-square bg-gray-100 border border-gray-200">
+                        <img src="images/garland_room.jpg" alt="Klassenzimmer mit bunter Luftballongirlande" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/10 to-transparent flex flex-col items-center justify-end p-4 text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <h4 class="font-bold text-sm">Bunt geschmückt</h4>
+                            <p class="text-xxs opacity-80">Für unsere Feste vorbereitet</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MITWIRKEN / SPENDEN -->
+        <section id="mitwirken" class="py-20 bg-brand-green text-white relative overflow-hidden">
+            <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-white/5 rounded-full blur-2xl"></div>
+            <div class="absolute -left-10 top-10 w-40 h-40 bg-brand-marigold/20 rounded-full blur-2xl"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-block bg-white/20 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                            Gemeinsam mehr erreichen
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-none font-display">
+                            Werden Sie Teil unserer Gemeinschaft!
+                        </h2>
+                        <p class="text-brand-greenLight text-lg">
+                            Ob als aktives Mitglied, ehrenamtlicher Helfer oder Förderer – jede Hand und jede Unterstützung zählt, um unsere Schule, unseren Kindergarten und unsere Kulturprojekte lebendig zu halten.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-white/20 p-2 rounded-full">
+                                    <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                                </div>
+                                <span><strong>Aktive Hilfe:</strong> Unterstützen Sie uns bei Schule, Kindergarten oder Events.</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-white/20 p-2 rounded-full">
+                                    <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                                </div>
+                                <span><strong>Fördermitgliedschaft:</strong> Unterstützen Sie uns finanziell oder ideell.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="bg-white text-brand-ink p-8 rounded-3xl shadow-xl space-y-6">
+                            <h3 class="text-2xl font-bold text-center font-display">Unterstützen &amp; Spenden</h3>
+                            <p class="text-brand-ink/70 text-sm text-center">
+                                Da wir ein gemeinnütziger Verein sind, finanzieren wir Schule, Kindergarten und Aktivitäten ausschließlich durch Mitgliedsbeiträge und Spenden.
+                            </p>
+
+                            <div class="grid grid-cols-3 gap-3">
+                                <button onclick="selectSpende(10)" class="spenden-btn border-2 border-brand-green bg-brand-green/10 text-brand-green font-bold py-2.5 rounded-xl transition-all">10 €</button>
+                                <button onclick="selectSpende(20)" class="spenden-btn border-2 border-gray-200 text-gray-600 font-bold py-2.5 rounded-xl hover:border-brand-green transition-all">20 €</button>
+                                <button onclick="selectSpende(50)" class="spenden-btn border-2 border-gray-200 text-gray-600 font-bold py-2.5 rounded-xl hover:border-brand-green transition-all">50 €</button>
+                            </div>
+
+                            <button onclick="triggerDonateMockup()" class="w-full bg-brand-marigold hover:bg-brand-marigold/90 text-white font-bold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2">
+                                <i data-lucide="heart" class="w-5 h-5"></i>
+                                <span>Jetzt online spenden</span>
+                            </button>
+                            <p class="text-center text-xs text-gray-400">
+                                Eine Spendenbescheinigung für das Finanzamt wird ausgestellt.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- KONTAKT -->
+        <section id="kontakt" class="py-20 bg-brand-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="star-divider text-sm font-bold text-brand-green tracking-wider uppercase flex items-center justify-center gap-2"><span>★</span> Kontakt <span>★</span></h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight font-display">Haben Sie Fragen? Schreiben Sie uns!</p>
+                    <p class="text-brand-ink/70">Wir freuen uns über Anmeldungen zu Schule und Kindergarten sowie über Fragen zu unseren Aktivitäten.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                    <div class="lg:col-span-5 space-y-8">
+
+                        <div class="bg-white p-8 rounded-2xl shadow-md border border-brand-green/10 space-y-6">
+                            <h3 class="text-xl font-bold font-display">Syrischer Kulturverein e.V.</h3>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-4">
+                                    <div class="text-brand-green bg-brand-greenLight p-2.5 rounded-xl">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-sm text-brand-ink/50">Adresse</h4>
+                                        <p class="text-brand-ink font-medium">Prinz-Carl-Anlage 20, 67547 Worms</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="text-brand-sky bg-brand-skyLight p-2.5 rounded-xl">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-sm text-brand-ink/50">E-Mail</h4>
+                                        <p class="text-brand-ink font-medium">Syrischekulturvereinigung@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="text-brand-marigold bg-brand-marigold/10 p-2.5 rounded-xl">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-sm text-brand-ink/50">Telefon</h4>
+                                        <p class="text-brand-ink font-medium">+49 1575 7900887</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl shadow-md border border-brand-green/10 space-y-3">
+                            <div class="w-full h-48 bg-gray-200 rounded-xl overflow-hidden relative flex items-center justify-center">
+                                <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] bg-brand-greenLight"></div>
+                                <div class="absolute w-2.5 h-2.5 bg-brand-poppy rounded-full animate-ping"></div>
+                                <div class="absolute w-3 h-3 bg-brand-poppy rounded-full border-2 border-white shadow-md"></div>
+                                <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm text-xxs px-2 py-1 rounded font-semibold text-brand-ink">
+                                    Worms, Deutschland
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white p-8 rounded-2xl shadow-md border border-brand-green/10">
+                        <form id="contact-form" onsubmit="return false;" class="space-y-6">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-1.5">
+                                    <label for="name" class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">Name *</label>
+                                    <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all text-brand-ink">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label for="email" class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">E-Mail-Adresse *</label>
+                                    <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all text-brand-ink">
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="betreff" class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">Betreff *</label>
+                                <input type="text" id="betreff" required placeholder="z. B. Anmeldung Schule / Kindergarten" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all text-brand-ink">
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="nachricht" class="text-xs font-bold uppercase tracking-wider text-brand-ink/50">Ihre Nachricht *</label>
+                                <textarea id="nachricht" required rows="5" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all text-brand-ink resize-none"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" onclick="sendContact('whatsapp')" class="w-full bg-[#25D366] hover:bg-[#1fb955] text-white px-8 py-3.5 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    <span>Per WhatsApp senden</span>
+                                </button>
+                                <button type="button" onclick="sendContact('email')" class="w-full bg-brand-green hover:bg-brand-greenDark text-white px-8 py-3.5 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                    <span>Per E-Mail senden</span>
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-ink text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 flex items-center justify-center rounded-xl overflow-hidden bg-white">
+                            <img src="images/logo.jpg" alt="Syrischer Kulturverein Logo" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-sm font-bold uppercase tracking-widest text-white">Syrischer Kulturverein</span>
+                    </div>
+                    <p dir="rtl" lang="ar" class="text-xs text-gray-500 font-arabic">الجمعية الثقافية السورية — فورمس</p>
+                    <p class="text-xs leading-relaxed text-gray-500">
+                        Arabische Wochenendschule und Kindergarten für syrische Kinder in Worms.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-white text-sm font-bold uppercase tracking-wider">Navigation</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#home" class="hover:text-white transition-colors">Startseite</a></li>
+                        <li><a href="#ueber-uns" class="hover:text-white transition-colors">Über uns</a></li>
+                        <li><a href="#aktivitaeten" class="hover:text-white transition-colors">Schule &amp; Kindergarten</a></li>
+                        <li><a href="#anmeldung" class="hover:text-white transition-colors">Anmeldung</a></li>
+                        <li><a href="#galerie" class="hover:text-white transition-colors">Galerie</a></li>
+                        <li><a href="#mitwirken" class="hover:text-white transition-colors">Mitwirken</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-white text-sm font-bold uppercase tracking-wider">Rechtliches</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" onclick="showModal('Impressum', 'Syrischer Kulturverein e.V.<br>Prinz-Carl-Anlage 20, 67547 Worms<br>Vertreten durch: Vorstandsmitglieder<br>E-Mail: Syrischekulturvereinigung@gmail.com')" class="hover:text-white transition-colors">Impressum</a></li>
+                        <li><a href="#" onclick="showModal('Datenschutz', 'Ihre Daten werden sicher und verschlüsselt übertragen. Wir halten uns streng an die DSGVO. Daten werden nicht an Dritte weitergegeben.')" class="hover:text-white transition-colors">Datenschutz</a></li>
+                        <li><a href="#" onclick="showModal('Satzung', 'Unsere Satzung ist gemeinnützig ausgerichtet. Sie kann auf Anfrage bei unserer Geschäftsstelle eingesehen werden.')" class="hover:text-white transition-colors">Vereinssatzung</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-white text-sm font-bold uppercase tracking-wider">Kontakt</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5"></i> +49 1575 7900887</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-3.5 h-3.5"></i> Syrischekulturvereinigung@gmail.com</li>
+                    </ul>
+                    <div class="flex space-x-3 pt-1">
+                        <a href="#" class="p-2 bg-gray-800 text-gray-400 hover:text-white hover:bg-brand-green rounded-lg transition-all" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="p-2 bg-gray-800 text-gray-400 hover:text-white hover:bg-brand-green rounded-lg transition-all" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-gray-800 text-center text-xs text-gray-500">
+                &copy; <span id="year">2026</span> Syrischer Kulturverein e.V. — Worms. Alle Rechte vorbehalten.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- MODAL -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-brand-ink/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 transform transition-all border border-gray-100">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-title" class="text-xl font-bold text-brand-ink font-display">Info</h3>
+                <button onclick="hideModal()" class="text-gray-400 hover:text-brand-ink">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="modal-content" class="text-sm text-gray-600 space-y-2 leading-relaxed">
+            </div>
+            <div class="pt-4 flex justify-end">
+                <button onclick="hideModal()" class="bg-brand-green hover:bg-brand-greenDark text-white px-6 py-2 rounded-xl text-sm font-semibold shadow transition-all">
+                    Schließen
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuBtn.innerHTML = '<i data-lucide="x" class="w-8 h-8"></i>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-8 h-8"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-8 h-8"></i>';
+                lucide.createIcons();
+            });
+        });
+
+        let selectedDonationAmount = 10;
+        function selectSpende(amount) {
+            selectedDonationAmount = amount;
+            document.querySelectorAll('.spenden-btn').forEach(btn => {
+                btn.classList.remove('border-brand-green', 'bg-brand-green/10', 'text-brand-green');
+                btn.classList.add('border-gray-200', 'text-gray-600');
+            });
+            event.target.classList.remove('border-gray-200', 'text-gray-600');
+            event.target.classList.add('border-brand-green', 'bg-brand-green/10', 'text-brand-green');
+        }
+
+        function triggerDonateMockup() {
+            showModal('Vielen Dank für Ihre Unterstützung!',
+                `<p class="font-semibold text-brand-green">Spendenwert: ${selectedDonationAmount} €</p>
+                 <p class="mt-2">Sie werden nun fiktiv zu unserem sicheren Zahlungsanbieter weitergeleitet. Mit Ihrer Spende ermöglichen Sie unsere Wochenendschule, den Kindergarten und weitere Aktivitäten. Herzlichen Dank!</p>`);
+        }
+
+        const ORG_PHONE = '4915757900887';
+        const ORG_EMAIL = 'Syrischekulturvereinigung@gmail.com';
+
+        function sendContact(channel) {
+            const form = document.getElementById('contact-form');
+            if (!form.reportValidity()) return;
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const betreff = document.getElementById('betreff').value;
+            const nachricht = document.getElementById('nachricht').value;
+
+            const text = `Name: ${name}\nE-Mail: ${email}\nBetreff: ${betreff}\n\n${nachricht}`;
+
+            if (channel === 'whatsapp') {
+                window.open(`https://wa.me/${ORG_PHONE}?text=${encodeURIComponent(text)}`, '_blank');
+            } else {
+                window.location.href = `mailto:${ORG_EMAIL}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`;
+            }
+        }
+
+        function sendAnmeldung(channel) {
+            const form = document.getElementById('anmeldung-form');
+            if (!form.reportValidity()) return;
+
+            const kindName = document.getElementById('kind-name').value;
+            const geburtsdatum = document.getElementById('kind-geburtsdatum').value;
+            const programmEl = document.querySelector('input[name="programm"]:checked');
+            const programm = programmEl ? programmEl.value : '';
+            const elternName = document.getElementById('eltern-name').value;
+            const telefon = document.getElementById('eltern-telefon').value;
+            const email = document.getElementById('eltern-email').value;
+            const anmerkungen = document.getElementById('anmeldung-nachricht').value;
+
+            const text = `Neue Anmeldung — Syrischer Kulturverein\n\n`
+                + `Kind: ${kindName}\nGeburtsdatum: ${geburtsdatum}\nProgramm: ${programm}\n\n`
+                + `Eltern: ${elternName}\nTelefon: ${telefon}\nE-Mail: ${email || '-'}\n\n`
+                + `Anmerkungen: ${anmerkungen || '-'}`;
+
+            if (channel === 'whatsapp') {
+                window.open(`https://wa.me/${ORG_PHONE}?text=${encodeURIComponent(text)}`, '_blank');
+            } else {
+                window.location.href = `mailto:${ORG_EMAIL}?subject=${encodeURIComponent('Anmeldung: ' + kindName)}&body=${encodeURIComponent(text)}`;
+            }
+        }
+
+        function showModal(title, htmlContent) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-content').innerHTML = htmlContent;
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function hideModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
